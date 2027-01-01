@@ -7,6 +7,9 @@ case "$1" in
         ln -sf /usr/share/ros-hacks/setup.sh /usr/bin/ros-hacks-setup
         echo "Creating symbolic link: /usr/bin/ros-hacks-setup-p10k -> /usr/share/ros-hacks/scripts/setup-p10k.zsh"
         ln -sf /usr/share/ros-hacks/scripts/setup-p10k.zsh /usr/bin/ros-hacks-setup-p10k
+        # A problem with the APT source must not break the installation.
+        /usr/share/ros-hacks/scripts/migrate-apt-source.sh ||
+            echo "ros-hacks: could not update the APT source, see the README" >&2
         ;;
     
     abort-upgrade|abort-remove|abort-deconfigure)

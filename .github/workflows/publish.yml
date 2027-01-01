@@ -1,26 +1,76 @@
-# DISABLED: APT repository moved to separate ros-hacks-apt repository
-# This workflow has been moved to the ros-hacks-apt repository
-# 
-# Original workflow published APT repository to GitHub Pages
-# Now handled by: https://github.com/danlil240/ros-hacks-apt
+name: Publish APT Repository
 
-name: Disabled APT Workflow
-on: 
+# Adds the .deb of a GitHub release to the signed APT repository in apt/ on the
+# gh-pages branch, which GitHub Pages serves at
+# https://danlil240.github.io/ROS-Hacks/apt
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
   workflow_dispatch:
     inputs:
-      note:
-        description: 'APT publishing moved to ros-hacks-apt repository'
-        required: false
-        default: 'This workflow is disabled'
+      tag:
+        description: 'Release to publish (for example v1.0.48)'
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-apt
+  cancel-in-progress: false
 
 jobs:
-  disabled:
-    runs-on: ubuntu-latest
+  publish:
+    runs-on: ubuntu-24.04
     steps:
-      - name: Workflow Disabled
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Checkout the published site
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+
+      - name: Download the package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
         run: |
-          echo "This workflow has been disabled."
-          echo "APT repository publishing has been moved to:"
-          echo "https://github.com/danlil240/ros-hacks-apt"
-          echo ""
-          echo "The ros-hacks repository now only contains source code."
+          mkdir debs
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p '*.deb' -D debs
+          ls -l debs
+
+      - name: Import the signing key
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+        run: |
+          if [ -z "$APT_GPG_PRIVATE_KEY" ]; then
+            echo "::error::The APT_GPG_PRIVATE_KEY secret is not set"
+            exit 1
+          fi
+          printf '%s\n' "$APT_GPG_PRIVATE_KEY" | gpg --batch --import
+
+      - name: Update and sign the repository
+        run: .github/scripts/update-apt-repo.sh site/apt debs/*.deb
+
+      - name: Push
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apt
+          git diff --cached --quiet || git commit -m "Publish $TAG"
+          git push origin gh-pages
+
+  test:
+    needs: publish
+    uses: ./.github/workflows/test-apt.yml
+    with:
+      version: ${{ inputs.tag }}

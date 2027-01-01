@@ -11,7 +11,7 @@
 # Pipeline chain (all automated via CI):
 #   1. prepare-release.yml  → bump version, tag, push
 #   2. build-package.yml    → build .deb, create GitHub release
-#   3. Update APT Repository (danlil240/ros-hacks-apt) → sign with GPG secret, publish
+#      publish.yml          → sign the APT repository, push it to gh-pages, test it
 
 set -euo pipefail
 
@@ -120,32 +120,12 @@ else
     echo "⚠ Could not find build-package run (it may still be starting)" >&2
 fi
 
-# Step 4: Monitor APT repo update
-echo ""
-echo ">>> Waiting for APT repository update workflow..."
-sleep 5
-
-APT_RUN_ID="$(gh run list --workflow="Update APT Repository" -R danlil240/ros-hacks-apt --limit=1 --json databaseId --jq '.[0].databaseId')"
-if [ -n "$APT_RUN_ID" ]; then
-    echo ">>> Monitoring APT repository update..."
-    echo "    Run: https://github.com/danlil240/ros-hacks-apt/actions/runs/$APT_RUN_ID"
-    if gh run watch "$APT_RUN_ID" -R danlil240/ros-hacks-apt --exit-status; then
-        echo "✓ APT repository updated and published"
-    else
-        echo "⚠ APT repository update had issues" >&2
-        echo "  Check: https://github.com/danlil240/ros-hacks-apt/actions/runs/$APT_RUN_ID" >&2
-    fi
-else
-    echo "⚠ Could not find APT repository update run (it may still be starting)" >&2
-    echo "  Check manually: https://github.com/danlil240/ros-hacks-apt/actions" >&2
-fi
-
 echo ""
 echo "============================================"
 echo "  Release pipeline complete!"
 echo "============================================"
 echo "  Package: https://github.com/danlil240/ROS-Hacks/releases"
-echo "  APT repo: https://danlil240.github.io/ros-hacks-apt"
+echo "  APT repo: https://danlil240.github.io/ROS-Hacks/apt"
 echo ""
 echo "  Install on any machine:"
 echo "    sudo apt update && sudo apt install ros-hacks"

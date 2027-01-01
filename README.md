@@ -17,14 +17,13 @@ ROS-Hacks detects the matching ROS 2 distribution from your Ubuntu release and f
 
 1. Download and add the GPG key:
 ```bash
-wget -qO /tmp/ros-hacks.key https://danlil240.github.io/ros-hacks-apt/ros-hacks.key
 sudo mkdir -p /etc/apt/keyrings
-cat /tmp/ros-hacks.key | sudo gpg --dearmor -o /etc/apt/keyrings/ros-hacks.gpg
+wget -qO- https://danlil240.github.io/ROS-Hacks/apt/ros-hacks.key | sudo gpg --yes --dearmor -o /etc/apt/keyrings/ros-hacks.gpg
 ```
 
 2. Add the repository to your sources:
 ```bash
-echo "deb [signed-by=/etc/apt/keyrings/ros-hacks.gpg] https://danlil240.github.io/ros-hacks-apt stable main" | sudo tee /etc/apt/sources.list.d/ros-hacks.list
+echo "deb [signed-by=/etc/apt/keyrings/ros-hacks.gpg] https://danlil240.github.io/ROS-Hacks/apt stable main" | sudo tee /etc/apt/sources.list.d/ros-hacks.list
 ```
 
 3. Update and install:
@@ -32,6 +31,10 @@ echo "deb [signed-by=/etc/apt/keyrings/ros-hacks.gpg] https://danlil240.github.i
 sudo apt update
 sudo apt install ros-hacks
 ```
+
+If you added the repository at its old address (`https://danlil240.github.io/ros-hacks-apt`), upgrading
+`ros-hacks` moves your computer to the new one. If `apt update` reports a signature error for the old
+address, run steps 1 to 3 again: they replace the old key and the old source.
 
 4. After installation, run the setup script:
 ```bash
