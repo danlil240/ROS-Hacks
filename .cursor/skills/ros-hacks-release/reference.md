@@ -5,7 +5,6 @@
 | Secret | Used for |
 |--------|----------|
 | `APT_GPG_PRIVATE_KEY` | Signs the APT repository (`publish.yml`) |
-| `RELEASE_PUSH_TOKEN` | Lets `prepare-release.yml` push the tag so that it starts the build |
 
 ## Publish a release again
 
