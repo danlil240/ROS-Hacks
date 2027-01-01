@@ -12,7 +12,7 @@ You are the release manager for **danlil240/ROS-Hacks**. All releases run throug
 The APT repository **must** always be signed with:
 
 ```
-24F6F039ADD1E7A19FE61176172DC787BB63A69F
+64ABDC6D972700CF2DA0EB105D4228880398091A
 ```
 
 The secret key is stored in two places only: the `APT_GPG_PRIVATE_KEY` Actions secret and an offline backup.
@@ -71,7 +71,7 @@ gh workflow run prepare-release.yml -R danlil240/ROS-Hacks -f bump=patch
 gh run watch -R danlil240/ROS-Hacks
 ```
 
-After `prepare-release` completes, `build-package.yml` runs automatically on the new tag. Its `publish-apt` job signs and publishes the APT repository. `publish-apt-old-address` also updates `danlil240/ros-hacks-apt` for computers set up before the move.
+After `prepare-release` completes, `build-package.yml` runs automatically on the new tag. Its `publish-apt` job signs and publishes the APT repository. `publish-apt-old-address` also updates `danlil240/ros-hacks-apt` for computers set up before the move; the package then moves them to the current address (`scripts/migrate-apt-source.sh`).
 
 ### Verify success
 
@@ -86,7 +86,7 @@ wget -qO- https://danlil240.github.io/ROS-Hacks/apt/dists/stable/main/binary-amd
 wget -qO- https://danlil240.github.io/ROS-Hacks/apt/SIGNING_KEY_FPR
 ```
 
-Expected fingerprint: `24F6F039ADD1E7A19FE61176172DC787BB63A69F`
+Expected fingerprint: `64ABDC6D972700CF2DA0EB105D4228880398091A`
 
 ## Failure recovery
 

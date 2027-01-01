@@ -32,8 +32,9 @@ sudo apt update
 sudo apt install ros-hacks
 ```
 
-If you added the repository before it moved here (`https://danlil240.github.io/ros-hacks-apt`), run
-steps 1 to 3 again: they replace the old key and the old source.
+If you added the repository at its old address (`https://danlil240.github.io/ros-hacks-apt`), upgrading
+`ros-hacks` moves your computer to the new one. If `apt update` reports a signature error for the old
+address, run steps 1 to 3 again: they replace the old key and the old source.
 
 4. After installation, run the setup script:
 ```bash

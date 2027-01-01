@@ -57,8 +57,54 @@ jobs:
         name: packages-ubuntu-${{ matrix.ubuntu_version }}
         path: artifacts/*.deb
         
-  release:
+  # A computer that uses the old APT address must move to the current one when
+  # the package is upgraded. Remove this job together with the old address.
+  upgrade:
     needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        ros_distro: [humble, jazzy, lyrical]
+    container: ros:${{ matrix.ros_distro }}-ros-base
+    env:
+      OLD_URL: https://danlil240.github.io/ros-hacks-apt
+      NEW_URL: https://danlil240.github.io/ROS-Hacks/apt
+    defaults:
+      run:
+        shell: bash
+    steps:
+    - name: Install from the old address
+      run: |
+        apt-get update
+        apt-get install -y wget gnupg ca-certificates
+        mkdir -p /etc/apt/keyrings
+        wget -qO- "$OLD_URL/ros-hacks.key" | gpg --dearmor -o /etc/apt/keyrings/ros-hacks.gpg
+        echo "deb [signed-by=/etc/apt/keyrings/ros-hacks.gpg] $OLD_URL stable main" > /etc/apt/sources.list.d/ros-hacks.list
+        apt-get update
+        # The last version without the move.
+        apt-get install -y ros-hacks=1.0.48-1
+
+    - name: Download the new package
+      uses: actions/download-artifact@v4
+      with:
+        name: packages-ubuntu-22.04
+        path: debs
+
+    - name: Upgrade
+      run: dpkg -i debs/*.deb
+
+    - name: Check that updates come from the new address
+      run: |
+        cat /etc/apt/sources.list.d/ros-hacks.list
+        if grep -rF "$OLD_URL" /etc/apt; then exit 1; fi
+        apt-get -o APT::Update::Error-Mode=any update
+        apt-cache policy ros-hacks | tee policy.txt
+        grep -qF "$NEW_URL" policy.txt
+        if grep -F "$OLD_URL" policy.txt; then exit 1; fi
+
+  release:
+    needs: [build, upgrade]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
 
