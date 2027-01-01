@@ -1,0 +1,420 @@
+Package: ros-hacks
+Version: 1.0.27-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 125
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, gcc-12, g++-12
+Filename: pool/main/ros-hacks_1.0.27-1_all.deb
+Size: 25918
+MD5sum: 62ad93b87d4cf1ce9b2895f971079c72
+SHA1: c4053e5cdb6b79c21414816af445be7723df4a35
+SHA256: 694634d1da97e951af167a4d618dc42d8201d2c1a61a336584b263b10d9f060b
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.28-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 125
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, gcc-12, g++-12
+Filename: pool/main/ros-hacks_1.0.28-1_all.deb
+Size: 25942
+MD5sum: e2d090db7b4a7cfb6301b5c3ccc12b25
+SHA1: 36e4524fcfd9ff3e63bf276a541536fb57b11822
+SHA256: a6fd01f0e93ff43120714a36dacfab3f6f6cfb1d064f69a45c23717dbfb93ac3
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.29-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 126
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, gcc-12, g++-12
+Filename: pool/main/ros-hacks_1.0.29-1_all.deb
+Size: 26080
+MD5sum: 9930838132bcfcac6ee65ecd95e40926
+SHA1: d7730e12451c2404dc00e6c2f23dfea987d81141
+SHA256: 2b26d9aed1a82f3ddfa294b5ff41bd357e6fa21947dcc53cc2ad7e10ada9cd59
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.30-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 129
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, gcc-12, g++-12
+Filename: pool/main/ros-hacks_1.0.30-1_all.deb
+Size: 26060
+MD5sum: a816d232695504da106b65554c05589a
+SHA1: 49499d067badd1b4725a70bff4353206565833d6
+SHA256: afa814ec3ab1d8b7cfd05fe5249fd8d6362ed19a05c6cf7e160a9702eee73477
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.31-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 139
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, gcc-12, g++-12
+Filename: pool/main/ros-hacks_1.0.31-1_all.deb
+Size: 27630
+MD5sum: e675c1c4372991195b7f63e37dcc5017
+SHA1: f01dc6b127800f2ed6be2324887b8acda6e883d3
+SHA256: 8ae469c9ac44854b2b79bc3e33d8895eb354d9ec8fed6166f8f1286941ade9a1
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.32-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 139
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, gcc-12, g++-12
+Filename: pool/main/ros-hacks_1.0.32-1_all.deb
+Size: 27654
+MD5sum: c13216852f1da35ace0a6479c56afcdb
+SHA1: ecd0a9036e27830395412415260889c40c3002a6
+SHA256: 3d667f82b8bc62ab32e42d8b46678cf46bda872820918766d672d72cf2347fa4
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.33-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 173
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, gcc-12, g++-12
+Filename: pool/main/ros-hacks_1.0.33-1_all.deb
+Size: 33620
+MD5sum: ff524f1f65f7b017ed136b599558ff82
+SHA1: c9c0fc3152476106d5737cc828fa7b158bddbef9
+SHA256: 8159a633f669a51ebee6db9eeee4fec8cfb7141fdcab7912fb753266633f6f32
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.34-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 173
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, gcc-12, g++-12
+Filename: pool/main/ros-hacks_1.0.34-1_all.deb
+Size: 33608
+MD5sum: 4f8d9a4ccb185cb27bc31b69e4bdd267
+SHA1: cceed86e4ba2fc846b2a44f6bbc06a32b29ce23a
+SHA256: 97036a1c641c19ac9c34a1d28e054059ac2371fb64ddbe8a145d058f300b0fe1
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.35-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 173
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, gcc-12, g++-12
+Filename: pool/main/ros-hacks_1.0.35-1_all.deb
+Size: 33696
+MD5sum: 2cdfaa63a715f6817449f5c948b3d271
+SHA1: b9dcec4b27a5a8f8e2a375b12a2a5ad807f084d1
+SHA256: 9fc6c886f7e3302bacfe1480e8429ae8bc7db85cd3e0b751b7c80e9a835b91fb
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.36-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 171
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, gcc-12, g++-12
+Filename: pool/main/ros-hacks_1.0.36-1_all.deb
+Size: 33470
+MD5sum: e3edd118651e8b52149c4e60e0e9781b
+SHA1: c11dfdab81928e9e872f6883e6d31f33318a7cdf
+SHA256: d3d0330a996f64d02d666329f76f9eed049cb7fdd3cf66ac27ab1b16ba83e12f
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.37-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 171
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, gcc-12, g++-12
+Filename: pool/main/ros-hacks_1.0.37-1_all.deb
+Size: 33532
+MD5sum: fbbd7629b37335284c430a8b8a63d079
+SHA1: b00d035c207f7c9ec3ae8af7ef29574c8dedfc8d
+SHA256: 030d58b0722030107dcc213c7bfe23acc90a7f3bd9d642b7648f5f8a745ac9d9
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.38-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 172
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, gcc-12, g++-12
+Filename: pool/main/ros-hacks_1.0.38-1_all.deb
+Size: 33550
+MD5sum: 670221455bd7a85723e33195255d4e94
+SHA1: c55fb6ffc8921a0972fd6997649940fce872b906
+SHA256: 2024c37aa0587a12c814cf82149e056c529587d2661ffe7a1e291e8d8a31c869
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.39-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 173
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, lsb-release
+Filename: pool/main/ros-hacks_1.0.39-1_all.deb
+Size: 33850
+MD5sum: e55c5a6facf692277793f97cdbbaa1b0
+SHA1: c1697d04379dfea0c8079e0cbb92aa0995e73c8e
+SHA256: ac34a3ea851072581c3753349ba41eda628ba35b803ce6a1165d0d7d0403f7df
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.41-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 173
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, lsb-release
+Filename: pool/main/ros-hacks_1.0.41-1_all.deb
+Size: 33994
+MD5sum: d5e9e3ccb43406d38e835aefd7e49eee
+SHA1: 900643dd191840f8365815d2b5876ed5a1922229
+SHA256: 4442594d8b079a5d7ef6f363ea13bf5e4717694d28f3f3633392ed77ad8958af
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.42-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 184
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, lsb-release
+Filename: pool/main/ros-hacks_1.0.42-1_all.deb
+Size: 36198
+MD5sum: 1b3e7d559074187e1dc7258763c52b79
+SHA1: db4a33e46f35aff1d538e0448672fcf7feed293c
+SHA256: 6d06d926a4aa800671cba23a8f40e645533d84f3ba046bc240536e6982b7a9e2
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.43-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 184
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, lsb-release
+Filename: pool/main/ros-hacks_1.0.43-1_all.deb
+Size: 36216
+MD5sum: 9b8d6feb8aa6ff79ba00f6aa70592418
+SHA1: 074e7604e3598fb6c0c3e6747de1c4f9f36b863c
+SHA256: a2edc4074639e03d4738053f456cacb209643b0595eb713384e2094e4bc9ab86
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.44-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 184
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, lsb-release
+Filename: pool/main/ros-hacks_1.0.44-1_all.deb
+Size: 36200
+MD5sum: c38ab4dd4aa65b93a97c72ebb57c7573
+SHA1: f7041d60fe128034cf7825d88a61881fe94d0a1e
+SHA256: 254bc204b0b6c3e0ffabe5b01050d3dba2576b639c709b1d67d0ccf3b5f32de6
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.45-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 184
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, lsb-release
+Filename: pool/main/ros-hacks_1.0.45-1_all.deb
+Size: 36212
+MD5sum: 71f164017db51f14890f6a6ad96fac20
+SHA1: eb01e7db8c7768dc12e32be461b845056a662cec
+SHA256: bf69cfcb1c82a21e0965a1b7021e3e0a86425897717f03f2e9162851044c5f7e
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.46-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 184
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, lsb-release
+Filename: pool/main/ros-hacks_1.0.46-1_all.deb
+Size: 36270
+MD5sum: 9180a51e1a69b77ce8156d141933feb9
+SHA1: 0b22dbe58e81deefe8cf324d71a7aa8c3b0d3674
+SHA256: d3a09ff7d7954a41a4c9123dcd52a2e99ca590363519bc1baa36c4fd07703631
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.47-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 191
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, lsb-release
+Filename: pool/main/ros-hacks_1.0.47-1_all.deb
+Size: 37622
+MD5sum: a9d6000c98d3aefba1da70cb47282673
+SHA1: a247c829ebfb6e9e9ac9c7b64e979b26d25438a5
+SHA256: e27028cfc8ca94f6e999bef8892b79124c5cb4d76d834d66e108576d483e1335
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+
+Package: ros-hacks
+Version: 1.0.48-1
+Architecture: all
+Maintainer: Daniel <danlil240@gmail.com>
+Installed-Size: 192
+Depends: tmux, python3-colcon-common-extensions, ninja-build, git, lsb-release
+Filename: pool/main/ros-hacks_1.0.48-1_all.deb
+Size: 37798
+MD5sum: 55c90bf86c953ec092f9b206fed81052
+SHA1: 15c3057dfa72c6f554a875819ce84ea41a72bb61
+SHA256: 8d18a2a81248b13a5509d952ee9a1873d60f534de0174b463cb9e91f410eb7a8
+Section: utils
+Priority: optional
+Homepage: https://github.com/danlil240/ROS-Hacks
+Description: Utilities to make ROS development easier
+  ROS-Hacks provides useful aliases, functions, and keyboard shortcuts
+  to enhance the ROS development experience. It includes workspace
+  management, quick command execution, and various convenience
+  functions for both ROS1 and ROS2 development.
+

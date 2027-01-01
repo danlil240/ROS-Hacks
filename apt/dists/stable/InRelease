@@ -1,0 +1,37 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: ROS-Hacks Repository
+Label: ROS-Hacks
+Suite: stable
+Codename: stable
+Architectures: amd64 i386
+Components: main
+Description: ROS-Hacks APT Repository
+Date: Mon, 23 Nov 2026 11:50:49 +0000
+SHA256:
+ 8115b6f326b05a011530199fa4f6559dce2336f6a01c6118b4f19e8d3f66aaaa 16878 main/binary-amd64/Packages
+ 78f6cb14c42e0a682d021e892a7700977e32a8c20d7f8e235601bb59786b86e6 2744 main/binary-amd64/Packages.gz
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/binary-i386/Packages
+ afda7c1c564083eb2efb54a54d62bee3710f4cc89a545fdb48d55a6954707683 29 main/binary-i386/Packages.gz
+MD5Sum:
+ 4a7a2c97676b9fb9349ca921f8467233 16878 main/binary-amd64/Packages
+ d824d8b9b9f2b6677a43c2b96089d849 2744 main/binary-amd64/Packages.gz
+ d41d8cd98f00b204e9800998ecf8427e 0 main/binary-i386/Packages
+ 5966051513ba923c50ff4d47df072daa 29 main/binary-i386/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEJPbwOa3R56Gf5hF2Fy3Hh7tjpp8FAmsEKJkACgkQFy3Hh7tj
+pp/NHxAA8rTsQwKf1xeeJJYVIEvkHa+n61133lO87rV+urHReoEvy6n6iOZYHTxN
+1wwnGm/f3rrkbx/nZ1j0dIqgC9HoLdt4r3LxCxGcY2/xbp50En4baNPtyvBRBnxR
+YkFiXancxxVZtIW3qZ3phadL1e0ycrMmEixScqp1ca0VqltJbUjsg605rPLS444h
+m59ZAT9Q+H5UDxtX7Y2WbX/s8ssohR3oU/kvDX1tht4eoPkQYlAjx3xqLLvLrxHv
+dEEeMbXnrCEj3FCcF06URCEkW3pGT2cpqYFKp63nerSSqR+NZKxy/xAMJhH4YfPt
+zs45AGvd6Mim8VPAGm5t/oO6f4pJRn/qJ/k5xcuwejDQk6CUnORhsHyh1cz0Z3fq
+AIdLPO2i/kIAwnxLnOxc+xa8EJaDcRWK0ZbOZoh3lLAg4iGc3ppQBe5lKR2ghmYB
+qwqUD9YUBCIWWRQELruZRw1PCulZYH3L4F7QWUZNegF5mYlKmdEqOWipnYb1WD9l
+Fcg8SCXbWUaKWIRuaptfgZCxkkKxzNvPyYAV0gFWSogFVlpHlBlyR80zk3cDX5I+
+HGDJxR4W89NLZjjlDUBTddsfMtUUXtVBcUBKIKBrYt0bYtTVpCdhksxZWvCSSgt/
+bGDNIqwIiJNlHSqsg8RSjdff69KdbbgeIxMOLwVSvGGSSCr8wc8=
+=JN+F
+-----END PGP SIGNATURE-----
