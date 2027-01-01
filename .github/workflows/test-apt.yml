@@ -1,0 +1,66 @@
+name: Test APT Install
+
+# Installs ros-hacks from the live APT repository with scripts/install-apt.sh.
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: 'Version that must be installed; empty takes the newest'
+        type: string
+        default: ''
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/install-apt.sh
+      - .github/workflows/test-apt.yml
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        ros_distro: [humble, jazzy, lyrical]
+    # The ROS images have the ROS package source, which ros-hacks depends on.
+    container: ros:${{ matrix.ros_distro }}-ros-base
+    env:
+      APT_URL: https://danlil240.github.io/ROS-Hacks/apt
+      VERSION: ${{ inputs.version }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install the tools
+        run: |
+          apt-get update
+          apt-get install -y wget gnupg ca-certificates
+
+      # GitHub Pages needs a moment to serve a new push.
+      - name: Wait for the version to be served
+        if: inputs.version != ''
+        run: |
+          for _ in $(seq 1 40); do
+            if wget -qO- "$APT_URL/dists/stable/main/binary-amd64/Packages" |
+              grep -qx "Version: ${VERSION#v}-1"; then exit 0; fi
+            sleep 15
+          done
+          echo "::error::${VERSION#v} is not served at $APT_URL"
+          exit 1
+
+      - name: Install
+        run: scripts/install-apt.sh
+
+      - name: Check the installed package
+        run: |
+          installed="$(dpkg-query -W -f '${Version}' ros-hacks)"
+          echo "installed: $installed"
+          apt-cache policy ros-hacks | tee policy.txt
+          grep -qF "$APT_URL" policy.txt
+          if [ -n "$VERSION" ]; then test "$installed" = "${VERSION#v}-1"; fi
+          test -x /usr/bin/ros-hacks-setup

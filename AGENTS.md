@@ -2,22 +2,23 @@
 
 ## APT signing key — DO NOT CHANGE
 
-The ros-hacks-apt repository **must** always be signed with:
+The APT repository (`apt/` on the `gh-pages` branch) **must** always be signed with:
 
 ```
 24F6F039ADD1E7A19FE61176172DC787BB63A69F
 ```
 
+The secret key is stored in two places only: the `APT_GPG_PRIVATE_KEY` Actions secret and an offline backup.
+
 ### Never do these
 
-- **Never** run `gpg --gen-key` or let `setup-apt-repo.sh` create a new signing key
-- **Never** replace GitHub secrets `APT_GPG_PRIVATE_KEY` or `APT_GPG_KEY_NAME` on `danlil240/ros-hacks-apt`
-- **Never** overwrite `~/ros-hacks-apt/.gpg-backup/` with a newly generated key
-- **Never** export the entire GPG keyring — always export by fingerprint from `SIGNING_KEY_FPR`
+- **Never** generate a new signing key, or replace `APT_GPG_PRIVATE_KEY`, without explicit user approval
+- **Never** write a private key into a git checkout, not even in an ignored folder
+- **Never** export the entire GPG keyring — always export by fingerprint
 
 ### Publishing APT packages
 
-**Preferred: fully automated release via CI** (no local GPG key needed):
+Releases are published by CI only:
 
 ```bash
 ./scripts/release.sh           # patch bump (default)
@@ -29,13 +30,9 @@ The ros-hacks-apt repository **must** always be signed with:
 This triggers the full CI pipeline:
 1. `prepare-release.yml` → bump version, tag, push
 2. `build-package.yml` → build `.deb`, create GitHub release
-3. `Update APT Repository` (ros-hacks-apt) → sign with GPG secret, publish to GitHub Pages
+3. `publish.yml` → add the `.deb` to `apt/` on `gh-pages`, sign it, push, and install it from
+   https://danlil240.github.io/ROS-Hacks/apt on all supported ROS 2 versions
 
-For local publishes (requires GPG key restored from external backup):
-
-```bash
-./scripts/backup-gpg-key.sh restore   # after copying backup from external drive
-./scripts/setup-apt-repo.sh update    # re-sign only
-```
+To publish an existing release again: `gh workflow run publish.yml -f tag=vX.Y.Z`
 
 Changing the signing key breaks `apt update` for all users.

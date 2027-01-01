@@ -1,26 +1,17 @@
 # ROS-Hacks release reference
 
-## Fine-grained PAT for `ROS_HACKS_APT_DISPATCH_TOKEN`
+## Secrets on danlil240/ROS-Hacks
 
-Create at: https://github.com/settings/tokens?type=beta
+| Secret | Used for |
+|--------|----------|
+| `APT_GPG_PRIVATE_KEY` | Signs the APT repository (`publish.yml`) |
+| `RELEASE_PUSH_TOKEN` | Lets `prepare-release.yml` push the tag so that it starts the build |
+| `ROS_HACKS_APT_DISPATCH_TOKEN` | Also updates the old address, `danlil240/ros-hacks-apt` (Actions: read and write) |
 
-| Field | Value |
-|-------|-------|
-| Resource owner | `danlil240` |
-| Repository access | Only `ros-hacks-apt` |
-| Permissions | Actions: Read and write, Metadata: Read |
-
-Store on **danlil240/ROS-Hacks** as `ROS_HACKS_APT_DISPATCH_TOKEN`.
-
-This token only triggers workflows. It does **not** hold the GPG private key.
-
-## Manual APT retry (fallback)
+## Publish a release again
 
 ```bash
-gh workflow run "Update APT Repository" \
-  -R danlil240/ros-hacks-apt \
-  -f source_repo=danlil240/ROS-Hacks \
-  -f source_ref=v1.0.42
+gh workflow run publish.yml -R danlil240/ROS-Hacks -f tag=vX.Y.Z
 ```
 
 ## CI monitoring shortcuts
@@ -36,12 +27,7 @@ gh run list -R danlil240/ROS-Hacks --status failure --limit 5
 gh run watch -R danlil240/ROS-Hacks <run-id>
 ```
 
-## Canonical signing key recovery
+## Signing key recovery
 
-Only when user explicitly requests signing recovery:
-
-```bash
-./scripts/backup-gpg-key.sh restore   # after copying backup from external drive
-```
-
-Then re-dispatch APT update — never `setup-apt-repo.sh` key generation paths.
+Only when the user explicitly requests it: set the `APT_GPG_PRIVATE_KEY` secret from the offline backup,
+without copying the key into a git checkout, then publish the release again.

@@ -1,7 +1,8 @@
-# APT Repository files (moved to separate ros-hacks-apt repo)
+# APT repository files (they live in apt/ on the gh-pages branch)
 pool/
 dists/
 *.key
+.gpg-backup/
 .signing_key_fpr
 *.deb
 *.buildinfo

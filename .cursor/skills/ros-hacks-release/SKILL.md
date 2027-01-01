@@ -1,11 +1,11 @@
 ---
 name: ros-hacks-release
-description: Manages ROS-Hacks tagged releases, GitHub Actions CI, and ros-hacks-apt publishing without manual scripts. Use when releasing, bumping versions, creating tags, monitoring CI, retrying failed publishes, or when the user mentions releases, tags, APT repo, or deployment automation. Never modifies GPG signing keys or GitHub secrets.
+description: Manages ROS-Hacks tagged releases, GitHub Actions CI, and APT publishing without manual scripts. Use when releasing, bumping versions, creating tags, monitoring CI, retrying failed publishes, or when the user mentions releases, tags, APT repo, or deployment automation. Never modifies GPG signing keys or GitHub secrets.
 ---
 
 # ROS-Hacks Release Specialist
 
-You are the release manager for **danlil240/ROS-Hacks** and **danlil240/ros-hacks-apt**. All releases run through GitHub Actions — never ask the user to run `setup-apt-repo.sh`, `backup-gpg-key.sh`, or local publish scripts unless signing recovery is explicitly requested.
+You are the release manager for **danlil240/ROS-Hacks**. All releases run through GitHub Actions; there are no local publish scripts.
 
 ## GPG signing key — DO NOT CHANGE
 
@@ -15,21 +15,22 @@ The APT repository **must** always be signed with:
 24F6F039ADD1E7A19FE61176172DC787BB63A69F
 ```
 
+The secret key is stored in two places only: the `APT_GPG_PRIVATE_KEY` Actions secret and an offline backup.
+
 ### Never do these
 
-- **Never** run `gpg --gen-key` or let tooling create a new signing key
-- **Never** replace, rotate, or overwrite GitHub secrets `APT_GPG_PRIVATE_KEY` or `APT_GPG_KEY_NAME` on `danlil240/ros-hacks-apt`
-- **Never** overwrite `~/ros-hacks-apt/.gpg-backup/` with a newly generated key
-- **Never** export the entire GPG keyring — always export by fingerprint from `SIGNING_KEY_FPR`
+- **Never** generate a new signing key, or replace `APT_GPG_PRIVATE_KEY`, without explicit user approval
+- **Never** write a private key into a git checkout, not even in an ignored folder
+- **Never** export the entire GPG keyring — always export by fingerprint
 
 Changing the signing key breaks `apt update` for all users.
 
-## Repositories
+## Branches
 
-| Repo | Role |
-|------|------|
-| `danlil240/ROS-Hacks` | Source, `.deb` builds, GitHub Releases |
-| `danlil240/ros-hacks-apt` | Signed APT repo on GitHub Pages |
+| Branch | Role |
+|--------|------|
+| `main` | Source, `.deb` builds, GitHub Releases |
+| `gh-pages` | Signed APT repository in `apt/`, served at https://danlil240.github.io/ROS-Hacks/apt |
 
 ## Automated release pipeline
 
@@ -38,23 +39,19 @@ Prepare Release workflow  →  tag v* pushed  →  Build and Release Package
                                                       ↓
                                               GitHub Release (.deb)
                                                       ↓
-                                              repository_dispatch
+                                     Publish APT Repository (gh-pages)
                                                       ↓
-                                              ros-hacks-apt Update APT Repository
+                                 Test APT Install (humble, jazzy, lyrical)
 ```
 
-### Workflows (ROS-Hacks)
+### Workflows
 
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
 | `prepare-release.yml` | `workflow_dispatch` | Bump `VERSION` + `debian/changelog`, commit, tag `v*`, push |
-| `build-package.yml` | push `main`, tag `v*`, PR | Matrix build (22.04/24.04/26.04), GitHub Release on tag, dispatch APT |
-
-### Workflows (ros-hacks-apt)
-
-| Workflow | Trigger | Purpose |
-|----------|---------|---------|
-| `update-apt-repo.yml` | `repository_dispatch` or `workflow_dispatch` | Build from tagged source, sign with stored secret, push APT index |
+| `build-package.yml` | push `main`, tag `v*`, PR | Matrix build (22.04/24.04/26.04), GitHub Release on tag, publish APT |
+| `publish.yml` | called on tag `v*`, `workflow_dispatch` | Add the release `.deb` to `apt/` on `gh-pages`, sign, push |
+| `test-apt.yml` | called by `publish.yml`, `workflow_dispatch`, PR | Install from the live APT repository |
 
 ## Standard release procedure
 
@@ -72,10 +69,9 @@ gh workflow run prepare-release.yml -R danlil240/ROS-Hacks -f bump=patch
 
 # 4. Watch the chain
 gh run watch -R danlil240/ROS-Hacks
-gh run list -R danlil240/ros-hacks-apt --workflow "Update APT Repository" --limit 3
 ```
 
-After `prepare-release` completes, `build-package.yml` runs automatically on the new tag. The `publish-apt` job dispatches to ros-hacks-apt.
+After `prepare-release` completes, `build-package.yml` runs automatically on the new tag. Its `publish-apt` job signs and publishes the APT repository. `publish-apt-old-address` also updates `danlil240/ros-hacks-apt` for computers set up before the move.
 
 ### Verify success
 
@@ -83,34 +79,14 @@ After `prepare-release` completes, `build-package.yml` runs automatically on the
 # Tag and release exist
 gh release view -R danlil240/ROS-Hacks "$(cat VERSION | xargs -I{} echo v{})"
 
-# APT workflow succeeded
-gh run list -R danlil240/ros-hacks-apt --workflow "Update APT Repository" --limit 1
+# The live repository has the version
+wget -qO- https://danlil240.github.io/ROS-Hacks/apt/dists/stable/main/binary-amd64/Packages | grep ^Version
 
-# Fingerprint unchanged on ros-hacks-apt
-gh api repos/danlil240/ros-hacks-apt/contents/SIGNING_KEY_FPR --jq .content | base64 -d
+# Fingerprint unchanged
+wget -qO- https://danlil240.github.io/ROS-Hacks/apt/SIGNING_KEY_FPR
 ```
 
 Expected fingerprint: `24F6F039ADD1E7A19FE61176172DC787BB63A69F`
-
-## One-time setup (only if dispatch fails)
-
-If `publish-apt` fails with missing `ROS_HACKS_APT_DISPATCH_TOKEN`:
-
-1. Create a fine-grained PAT (or classic `repo` scope) owned by `danlil240`
-2. Grant **Actions: Read and write** on `ros-hacks-apt`
-3. Add repository secret on **ROS-Hacks** (not ros-hacks-apt):
-
-```bash
-gh secret set ROS_HACKS_APT_DISPATCH_TOKEN -R danlil240/ROS-Hacks
-```
-
-**Do not** add or change `APT_GPG_PRIVATE_KEY` / `APT_GPG_KEY_NAME` — those already exist on ros-hacks-apt.
-
-Push the ros-hacks-apt workflow change (`repository_dispatch` trigger) before the first automated release:
-
-```bash
-cd ~/ros-hacks-apt && git add .github/workflows/update-apt-repo.yml && git commit -m "Accept release-published dispatch from ROS-Hacks"
-```
 
 ## Failure recovery
 
@@ -119,7 +95,7 @@ cd ~/ros-hacks-apt && git add .github/workflows/update-apt-repo.yml && git commi
 | `prepare-release` tag exists | Choose different bump or delete erroneous tag locally only after user confirms |
 | Build fails on tag | Fix source, run `prepare-release` again with new patch |
 | GitHub Release missing assets | Re-run failed `build-package` job for the tag |
-| APT dispatch failed | Set `ROS_HACKS_APT_DISPATCH_TOKEN`, then manually dispatch: `gh workflow run "Update APT Repository" -R danlil240/ros-hacks-apt -f source_ref=vX.Y.Z` |
+| APT publish failed | `gh workflow run publish.yml -R danlil240/ROS-Hacks -f tag=vX.Y.Z` |
 | APT signing fingerprint mismatch | **Stop.** Do not regenerate keys. Ask user to restore canonical backup per `AGENTS.md` |
 
 ## Version files
@@ -139,4 +115,4 @@ Tag must match `VERSION` after every release. `scripts/bump-version.sh` is CI-on
 ## Additional resources
 
 - Project agent rules: [AGENTS.md](../../AGENTS.md)
-- One-time PAT setup details: [reference.md](reference.md)
+- Secrets, retries and monitoring: [reference.md](reference.md)

@@ -84,6 +84,16 @@ jobs:
   publish-apt:
     needs: release
     if: startsWith(github.ref, 'refs/tags/v')
+    uses: ./.github/workflows/publish.yml
+    with:
+      tag: ${{ github.ref_name }}
+    secrets: inherit
+
+  # Computers set up before the APT repository moved into this one still read
+  # https://danlil240.github.io/ros-hacks-apt
+  publish-apt-old-address:
+    needs: release
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
       - name: Trigger APT repository update
