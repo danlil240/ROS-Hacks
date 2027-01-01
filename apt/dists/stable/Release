@@ -5,14 +5,14 @@ Codename: stable
 Architectures: amd64 i386
 Components: main
 Description: ROS-Hacks APT Repository
-Date: Fri, 01 Jan 2027 19:26:33 +0000
+Date: Fri, 01 Jan 2027 19:30:14 +0000
 MD5Sum:
- a92493cd6a6b8df6e098762a47a24738 17680 main/binary-amd64/Packages
- 071eed87988151892e06fd8ccfb50fe5 2809 main/binary-amd64/Packages.gz
+ 427aac94899dd160710d78bfbf574d1f 17680 main/binary-amd64/Packages
+ 9d2889f0e148e194e8e6faac968febb6 2810 main/binary-amd64/Packages.gz
  d41d8cd98f00b204e9800998ecf8427e 0 main/binary-i386/Packages
  4a4dd3598707603b3f76a2378a4504aa 20 main/binary-i386/Packages.gz
 SHA256:
- c647d8d5308a82a3b9295430e92540f4846117213214efbf0a6c4ed16f91b20a 17680 main/binary-amd64/Packages
- b680d939c0e26c8654e4437025f3fe7a385e37115a47ba3df66290619a7210e0 2809 main/binary-amd64/Packages.gz
+ 95603c10ce9c42c71b03f9330a629413784eacdc488a7b4ac0ebe6891f72262f 17680 main/binary-amd64/Packages
+ 66b28916143a666401f25b9a8e4d809706a13546813703eb38906e3fb56d85b1 2810 main/binary-amd64/Packages.gz
  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/binary-i386/Packages
  f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec 20 main/binary-i386/Packages.gz
