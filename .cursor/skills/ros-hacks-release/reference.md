@@ -6,7 +6,6 @@
 |--------|----------|
 | `APT_GPG_PRIVATE_KEY` | Signs the APT repository (`publish.yml`) |
 | `RELEASE_PUSH_TOKEN` | Lets `prepare-release.yml` push the tag so that it starts the build |
-| `ROS_HACKS_APT_DISPATCH_TOKEN` | Also updates the old address, `danlil240/ros-hacks-apt` (Actions: read and write) |
 
 ## Publish a release again
 
