@@ -109,12 +109,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Download artifacts
+    # The builds all produce a file with the same name. Downloading them into
+    # one folder writes them over each other and can damage the package, so
+    # take one: the build that the upgrade job installs.
+    - name: Download the package
       uses: actions/download-artifact@v4
       with:
-        pattern: packages-*
-        merge-multiple: true
+        name: packages-ubuntu-22.04
         path: artifacts
+
+    - name: Check that the package is readable
+      run: dpkg-deb --fsys-tarfile artifacts/*.deb > /dev/null
 
     - name: Create Release
       id: create_release

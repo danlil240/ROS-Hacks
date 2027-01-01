@@ -23,6 +23,10 @@ fi
 mkdir -p pool/main dists/stable/main/binary-amd64 dists/stable/main/binary-i386
 for deb in "${debs[@]}"; do
   name="$(basename "$deb")"
+  if ! dpkg-deb --fsys-tarfile "$deb" > /dev/null; then
+    echo "ERROR: $name is damaged" >&2
+    exit 1
+  fi
   # A published version never changes.
   if [ -e "pool/main/$name" ]; then
     echo "$name is already published, keeping that file"
