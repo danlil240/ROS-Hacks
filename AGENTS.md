@@ -39,6 +39,6 @@ Changing the signing key breaks `apt update` for all users.
 
 ### Old address
 
-`danlil240/ros-hacks-apt` has its own signing key and still receives every release. The package moves
-computers from there to the address above (`scripts/migrate-apt-source.sh`, run by `debian/postinst`).
-`debian/ros-hacks.gpg` is the public signing key that it installs.
+`https://danlil240.github.io/ros-hacks-apt` no longer exists. `scripts/migrate-apt-source.sh`, run by
+`debian/postinst`, moves computers that still use it to the address above. `debian/ros-hacks.gpg` is the
+public signing key that it installs.

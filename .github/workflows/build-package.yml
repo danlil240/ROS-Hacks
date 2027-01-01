@@ -58,7 +58,9 @@ jobs:
         path: artifacts/*.deb
         
   # A computer that uses the old APT address must move to the current one when
-  # the package is upgraded. Remove this job together with the old address.
+  # the package is upgraded. The old address no longer exists, so this job
+  # installs the earlier version from the current one and then writes the source
+  # that the old README gave.
   upgrade:
     needs: build
     runs-on: ubuntu-24.04
@@ -74,16 +76,20 @@ jobs:
       run:
         shell: bash
     steps:
-    - name: Install from the old address
+    - name: Install the last version without the move
       run: |
         apt-get update
         apt-get install -y wget gnupg ca-certificates
         mkdir -p /etc/apt/keyrings
-        wget -qO- "$OLD_URL/ros-hacks.key" | gpg --dearmor -o /etc/apt/keyrings/ros-hacks.gpg
-        echo "deb [signed-by=/etc/apt/keyrings/ros-hacks.gpg] $OLD_URL stable main" > /etc/apt/sources.list.d/ros-hacks.list
+        wget -qO- "$NEW_URL/ros-hacks.key" | gpg --dearmor -o /etc/apt/keyrings/ros-hacks.gpg
+        echo "deb [signed-by=/etc/apt/keyrings/ros-hacks.gpg] $NEW_URL stable main" > /etc/apt/sources.list.d/ros-hacks.list
         apt-get update
-        # The last version without the move.
         apt-get install -y ros-hacks=1.0.48-1
+
+    - name: Use the old address
+      run: |
+        echo "deb [signed-by=/etc/apt/keyrings/ros-hacks.gpg] $OLD_URL stable main" > /etc/apt/sources.list.d/ros-hacks.list
+        echo "not a key" > /etc/apt/keyrings/ros-hacks.gpg
 
     - name: Download the new package
       uses: actions/download-artifact@v4
@@ -139,19 +145,3 @@ jobs:
     with:
       tag: ${{ github.ref_name }}
     secrets: inherit
-
-  # Computers set up before the APT repository moved into this one still read
-  # https://danlil240.github.io/ros-hacks-apt
-  publish-apt-old-address:
-    needs: release
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    steps:
-      - name: Trigger APT repository update
-        env:
-          GH_TOKEN: ${{ secrets.ROS_HACKS_APT_DISPATCH_TOKEN }}
-        run: |
-          gh workflow run "Update APT Repository" \
-            -R danlil240/ros-hacks-apt \
-            -f source_repo=danlil240/ROS-Hacks \
-            -f source_ref="${{ github.ref_name }}"

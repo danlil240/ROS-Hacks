@@ -71,7 +71,7 @@ gh workflow run prepare-release.yml -R danlil240/ROS-Hacks -f bump=patch
 gh run watch -R danlil240/ROS-Hacks
 ```
 
-After `prepare-release` completes, `build-package.yml` runs automatically on the new tag. Its `publish-apt` job signs and publishes the APT repository. `publish-apt-old-address` also updates `danlil240/ros-hacks-apt` for computers set up before the move; the package then moves them to the current address (`scripts/migrate-apt-source.sh`).
+After `prepare-release` completes, `build-package.yml` runs automatically on the new tag. Its `publish-apt` job signs and publishes the APT repository.
 
 ### Verify success
 
